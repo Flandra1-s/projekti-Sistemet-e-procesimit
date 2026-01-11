@@ -1,0 +1,17 @@
+
+DROP USER IF EXISTS coffee_user;
+CREATE USER coffee_user WITH PASSWORD 'CoffeePass123!';
+
+
+SELECT 'CREATE DATABASE coffee_db OWNER coffee_user'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'coffee_db')\gexec
+
+GRANT ALL PRIVILEGES ON DATABASE coffee_db TO coffee_user;
+
+\c coffee_db
+GRANT ALL ON SCHEMA public TO coffee_user;
+GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO coffee_user;
+GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO coffee_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO coffee_user;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON SEQUENCES TO coffee_user;
+
